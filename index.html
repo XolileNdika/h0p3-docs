@@ -268,7 +268,7 @@ dialog .row-end{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2re
     <div class="wrap">
       <div class="tabs" role="tablist" id="mainTabs">
         <button role="tab" id="tab-docs" aria-selected="true" type="button">Documents</button>
-        <button role="tab" id="tab-cvs" aria-selected="false" type="button">CVs</button>
+        <button role="tab" id="tab-cvs" aria-selected="false" type="button" class="hidden">CVs</button>
         <button role="tab" id="tab-vac" aria-selected="false" type="button">Vacancies</button>
         <button role="tab" id="tab-team" aria-selected="false" type="button" class="hidden">Volunteers &amp; team</button>
         <button role="tab" id="tab-cipc" aria-selected="false" type="button" class="hidden">CIPC compliance</button>
@@ -619,7 +619,7 @@ $("#tab-docs").onclick=()=>setTab("docs");$("#tab-cvs").onclick=()=>setTab("cvs"
 async function enterHome(){
   show("home");$("#whoEmail").textContent=me.full_name||me.email;
   const admin=!!me.is_admin;
-  $("#whoRole").classList.toggle("hidden",!admin);$("#tab-people").classList.toggle("hidden",!admin);$("#tab-team").classList.toggle("hidden",!admin);$("#tab-cipc").classList.toggle("hidden",!admin);$("#tab-work").classList.toggle("hidden",!admin);$("#tab-rcpt").classList.toggle("hidden",!admin);$("#uploadPanel").classList.toggle("hidden",!admin);
+  $("#whoRole").classList.toggle("hidden",!admin);$("#tab-people").classList.toggle("hidden",!admin);$("#tab-cvs").classList.toggle("hidden",!admin);$("#tab-team").classList.toggle("hidden",!admin);$("#tab-cipc").classList.toggle("hidden",!admin);$("#tab-work").classList.toggle("hidden",!admin);$("#tab-rcpt").classList.toggle("hidden",!admin);$("#uploadPanel").classList.toggle("hidden",!admin);
   setTab("docs");await loadDocs();if(admin){refreshBadge();loadWork(true)}
 }
 
