@@ -24,8 +24,8 @@ grant execute on function public.h0p3_is_cv_file(text) to anon, authenticated;
 drop policy if exists "Only founder can use CVs" on public.documents;
 create policy "Only founder can use CVs" on public.documents
   as restrictive for all to public
-  using (category !~* '^\s*cvs?\s*$' or public.h0p3_is_founder())
-  with check (category !~* '^\s*cvs?\s*$' or public.h0p3_is_founder());
+  using (coalesce(category,'') !~* '^\s*cvs?\s*$' or public.h0p3_is_founder())
+  with check (coalesce(category,'') !~* '^\s*cvs?\s*$' or public.h0p3_is_founder());
 
 -- CV files in the h0p3-documents bucket: founder only.
 drop policy if exists "Only founder can open CV files" on storage.objects;
