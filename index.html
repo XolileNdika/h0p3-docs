@@ -526,6 +526,8 @@ function friendly(e){
   if(m.includes("rate limit")||m.includes("too many"))return "Too many tries. Wait a few minutes and try again.";
   if(m.includes("password")&&m.includes("least"))return "Use a password with at least 8 characters.";
   if(m.includes("already registered"))return "That email already has an account. Choose Sign in.";
+  if(e&&e.code==="23505"&&m.includes("people_unique_email"))return "This person is already on the list with that email address.";
+  if(e&&e.code==="23505"&&m.includes("people_unique_phone"))return "This person is already on the list with that phone number.";
   if(m.includes("failed to fetch")||m.includes("network"))return "Cannot reach the server. Check your internet connection.";
   return (e&&e.message)||"Something went wrong. Please try again.";
 }

@@ -94,6 +94,7 @@ $("#f").addEventListener("submit",async e=>{
   const b=$("#send");b.disabled=true;b.textContent="Sending";
   const {error}=await sb.from("people").insert(r);
   b.disabled=false;b.textContent="Send my details";
+  if(error&&error.code==="23505"){return err("You have already sent your details to h0p3 organization, so there is no need to send them again. If something has changed, please email info@h0p3.org.")}
   if(error){console.error(error);return err("Sorry, your details couldn't be sent. Please try again, or email info@h0p3.org.")}
   $("#formPanel").classList.add("hidden");$("#donePanel").classList.remove("hidden");
 });
